@@ -101,6 +101,13 @@ function renderQuestion(id) {
   if (backBtn) backBtn.addEventListener("click", goBack);
 }
 
+function renderQrCode(jobUrl) {
+  const qr = qrcode(0, "M");
+  qr.addData(jobUrl);
+  qr.make();
+  return qr.createSvgTag({ scalable: true, margin: 0 });
+}
+
 function renderResult(id) {
   const r = results[id];
 
@@ -119,25 +126,11 @@ function renderResult(id) {
       <h2 class="result-title">${r.title}</h2>
       <p class="result-description">${r.description}</p>
     </div>
-    <div class="result-text">
-      <p>Переглянути вакансії:</p>
-    </div>
+    <div class="result-qr">${renderQrCode(r.jobUrl)}</div>
     <div class="btn-job-group">
-      <a class="btn-job btn-job-left" href="${r.jobUrl}" target="_blank" rel="noopener" 
+      <a class="btn-job" href="${r.jobUrl}" target="_blank" rel="noopener" 
           onclick="gtag('event','jobs_click',{project_name:'vmsjobs',result_id:'${id}',destination:'recrutvms'})">
-        <span class="btn-jobs-label">Центр рекрутингу ВМС</span>
-        <span class="spark" style="--angle:0deg"></span>
-        <span class="spark" style="--angle:45deg"></span>
-        <span class="spark" style="--angle:90deg"></span>
-        <span class="spark" style="--angle:135deg"></span>
-        <span class="spark" style="--angle:180deg"></span>
-        <span class="spark" style="--angle:225deg"></span>
-        <span class="spark" style="--angle:270deg"></span>
-        <span class="spark" style="--angle:315deg"></span>
-      </a>
-      <a class="btn-job btn-job-right" href="${r.jobUrlWork}" target="_blank" rel="noopener"
-          onclick="gtag('event','jobs_click',{project_name:'vmsjobs',result_id:'${id}',destination:'work_ua'})">
-        <span class="btn-jobs-label">Work.ua</span>
+        <span class="btn-jobs-label">Переглянути вакансії</span>
         <span class="spark" style="--angle:0deg"></span>
         <span class="spark" style="--angle:45deg"></span>
         <span class="spark" style="--angle:90deg"></span>

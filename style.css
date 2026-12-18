@@ -243,7 +243,7 @@ body {
 
 
 /*** 
-Split button 
+Job button 
 ***/
 
 .btn-job-group {
@@ -270,17 +270,7 @@ Split button
   color: var(--accent-dark);
   position: relative;
   overflow: hidden;
-}
-
-.btn-job-left {
-  border-radius: 10px 0 0 10px;
-  border-right: none;
-}
-
-.btn-job-right {
-  border-radius: 0 10px 10px 0;
-  /* тонкий роздільник між кнопками */
-  border-left: 1px solid var(--accent);
+  border-radius: 10px;
 }
 
 .btn-job:hover,
@@ -462,7 +452,16 @@ Sparks
   color: var(--text-main);
 }
 
-.result-text {
-  text-align: center;
-  font-weight:  700;
+.result-qr {
+  width: 160px;
+  margin: 24px auto 0;
+  padding: 8px;
+  background: #fff;
+  border-radius: 8px;
+}
+
+.result-qr svg {
+  display: block;
+  width: 100%;
+  height: auto;
 }
