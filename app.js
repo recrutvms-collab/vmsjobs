@@ -173,4 +173,8 @@ function restart() {
   renderQuestion("Q1");
 }
 
+root.addEventListener("click", (e) => {
+  if (e.target.matches(".page-header") && !root.querySelector(".start-screen")) restart();
+});
+
 renderStart();
